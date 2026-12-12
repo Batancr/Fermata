@@ -1,0 +1,29 @@
+/* Full-page timer pictures (bigtimer.js): the scene behind the page, the ⛶ Full screen view and the small icons. */
+#bigtimer-scene { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; display: block; }
+#bigtimer-scene.hidden { display: none; }
+/* While one shows, it takes the place of the page background (the landscape and the moving colour). */
+html.bigtimer-on #day-scene, html.bigtimer-on .backdrop { display: none; }
+html.bigtimer-on header, html.bigtimer-on footer, html.bigtimer-on main > h1, html.bigtimer-on main > p { text-shadow: 0 1px 6px var(--bg), 0 0 2px var(--bg); }
+
+/* Full screen: a dialog (so it also opens over the shop, for its preview) holding the scene and the time */
+#bigtimer-view { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #0b0908; color: #F4EEDF; overflow: hidden; }
+#bigtimer-view::backdrop { background: #000; }
+#bigtimer-view .dlg-x { display: none; }   /* app.js gives every dialog an ✕; this one has its own Back button */
+#bigtimer-view[data-kind="bigyear"] { background: #dfe8ee; }
+#bigtimer-view #bigtimer-scene { position: absolute; z-index: 0; }
+#bigtimer-view .bt-text { position: absolute; left: 0; right: 0; top: calc(2.5vh + env(safe-area-inset-top)); z-index: 1; display: grid; justify-items: center; gap: 6px; padding: 0 16px; text-align: center; pointer-events: none; text-shadow: 0 2px 24px rgba(0,0,0,.55); }
+#bigtimer-view .bt-time { font: 300 clamp(54px, 11vw, 128px)/1 Georgia, "Times New Roman", serif; font-variant-numeric: tabular-nums; }
+#bigtimer-view .bt-label { font: italic clamp(15px, 2.1vw, 20px)/1.3 Georgia, serif; opacity: .85; max-width: min(92vw, 720px); }
+#bigtimer-view[data-kind="bigyear"] .bt-text { color: #1d2733; text-shadow: 0 1px 14px rgba(255,255,255,.7); }
+#bigtimer-view .bt-close { position: absolute; z-index: 2; left: 50%; transform: translateX(-50%); bottom: calc(14px + env(safe-area-inset-bottom)); opacity: .8; background: rgba(16,14,28,.55); color: #F4EEDF; border-color: rgba(255,255,255,.25); }
+#bigtimer-view .bt-close:hover { opacity: 1; }
+/* the company year has its accounts at the bottom or on the right: Back goes to the top right corner */
+#bigtimer-view[data-kind="bigyear"] .bt-close { bottom: auto; top: calc(12px + env(safe-area-inset-top)); left: auto; right: 14px; transform: none; padding: 6px 12px; font-size: 13px; }
+@media (max-aspect-ratio: 23/20) { #bigtimer-view[data-kind="bigyear"] .bt-text { top: calc(52px + env(safe-area-inset-top)); } }
+
+/* The small icons */
+.viz.bt-icon .bt-seg { fill: rgba(255,255,255,.18); transition: fill .4s; }
+.viz.bt-icon .bt-seg.on { fill: #e2b95c; }
+.viz.bt-icon .bt-key.on { fill: #ffd98a; }
+.viz.bt-icon .bt-bar { transition: height .4s, y .4s; }
+@media (prefers-reduced-motion: reduce) { .viz.bt-icon .bt-seg, .viz.bt-icon .bt-bar { transition: none; } }
